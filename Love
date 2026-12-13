@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nosso tempo</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;background:linear-gradient(160deg,#2b0a3d,#6b1d4f);
+    color:#fff;font-family:Georgia,serif;text-align:center;padding:20px;box-sizing:border-box}
+  h1{font-weight:400;margin-bottom:24px}
+  .grid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .box{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 18px;min-width:70px}
+  .box b{display:block;font-size:2rem}
+  .box span{font-size:.75rem;opacity:.8;text-transform:uppercase;letter-spacing:1px}
+  #texto{max-width:520px;margin-top:32px;font-size:1.15rem;line-height:1.6;min-height:120px}
+  .heart{position:fixed;top:-20px;animation:fall linear forwards;pointer-events:none}
+  @keyframes fall{to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<h1>Há quanto tempo eu sou seu ❤️</h1>
+<div class="grid">
+  <div class="box"><b id="a">0</b><span>anos</span></div>
+  <div class="box"><b id="m">0</b><span>meses</span></div>
+  <div class="box"><b id="d">0</b><span>dias</span></div>
+  <div class="box"><b id="h">0</b><span>horas</span></div>
+  <div class="box"><b id="mi">0</b><span>min</span></div>
+  <div class="box"><b id="s">0</b><span>seg</span></div>
+</div>
+<p id="texto"></p>
+
+<script>
+const NOME = "Amor";
+const INICIO = new Date("2024-02-14T20:00:00"); // troque pela data de vocês
+
+function calcular(){
+  const agora = new Date();
+  let anos = agora.getFullYear() - INICIO.getFullYear();
+  let meses = agora.getMonth() - INICIO.getMonth();
+  let dias = agora.getDate() - INICIO.getDate();
+  let horas = agora.getHours() - INICIO.getHours();
+  let min = agora.getMinutes() - INICIO.getMinutes();
+  let seg = agora.getSeconds() - INICIO.getSeconds();
+  if(seg<0){seg+=60;min--}
+  if(min<0){min+=60;horas--}
+  if(horas<0){horas+=24;dias--}
+  if(dias<0){dias+=new Date(agora.getFullYear(),agora.getMonth(),0).getDate();meses--}
+  if(meses<0){meses+=12;anos--}
+  const totalDias = Math.floor((agora-INICIO)/86400000);
+  return {anos,meses,dias,horas,min,seg,totalDias};
+}
+
+function atualizar(){
+  const t = calcular();
+  a.textContent=t.anos; m.textContent=t.meses; d.textContent=t.dias;
+  h.textContent=t.horas; mi.textContent=t.min; s.textContent=t.seg;
+}
+setInterval(atualizar,1000); atualizar();
+
+const t = calcular();
+const mensagem =
+`${NOME}, já são ${t.totalDias} dias ao seu lado. ` +
+`Em cada um deles, eu escolhi você de novo. ` +
+`O tempo passa, mas o que eu sinto só cresce. ` +
+`Obrigado por fazer cada segundo valer a pena. Eu te amo.`;
+
+let i=0;
+const alvo=document.getElementById("texto");
+(function digitar(){
+  if(i<mensagem.length){alvo.textContent+=mensagem[i++];setTimeout(digitar,55)}
+})();
+
+setInterval(()=>{
+  const c=document.createElement("div");
+  c.className="heart"; c.textContent="❤";
+  c.style.left=Math.random()*100+"vw";
+  c.style.fontSize=(12+Math.random()*20)+"px";
+  c.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),8000);
+},500);
+</script>
+</body>
+</html>
